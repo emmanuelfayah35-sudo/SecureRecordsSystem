@@ -1,0 +1,209 @@
+
+@page
+@model SecureRecordsSystem.Pages.Account.LoginWith2faModel
+
+@{
+    ViewData["Title"] = "Two-Factor Verification";
+}
+
+<div class="twofa-page">
+    <div class="twofa-background-glow twofa-glow-one"></div>
+    <div class="twofa-background-glow twofa-glow-two"></div>
+    <div class="twofa-grid"></div>
+
+    <div class="twofa-layout">
+
+        <section class="twofa-brand-panel">
+            <div class="twofa-brand">
+                <div class="twofa-brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.6" stroke-linecap="round"
+                         stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                        <path d="m9 12 2 2 4-4" />
+                    </svg>
+                </div>
+                <span>SECURE RECORDS SYSTEM</span>
+            </div>
+
+            <div class="twofa-brand-content">
+                <span class="twofa-eyebrow">IDENTITY PROTECTION</span>
+                <h1>Your security.<br />Our priority.</h1>
+                <p>
+                    One more step to protect your account and keep your
+                    important records secure.
+                </p>
+
+                <div class="twofa-security-points">
+                    <div class="twofa-security-point">
+                        <span class="twofa-point-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8">
+                                <rect x="4" y="10" width="16" height="11" rx="2" />
+                                <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+                            </svg>
+                        </span>
+                        <div>
+                            <strong>Secure authentication</strong>
+                            <small>Additional protection for your account</small>
+                        </div>
+                    </div>
+
+                    <div class="twofa-security-point">
+                        <span class="twofa-point-icon">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="5" width="18" height="14" rx="2" />
+                                <path d="m3 7 9 6 9-6" />
+                            </svg>
+                        </span>
+                        <div>
+                            <strong>Email verification</strong>
+                            <small>A unique code sent to your registered email</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="twofa-brand-footer">
+                <span class="twofa-footer-dot"></span>
+                Your records are protected.
+            </div>
+        </section>
+
+        <section class="twofa-card">
+
+            <div class="twofa-card-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.5"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                    <path d="M12 8v4" />
+                    <path d="M12 16h.01" />
+                </svg>
+                <span class="twofa-card-icon-ring"></span>
+            </div>
+
+            <div class="twofa-card-heading">
+                <span class="twofa-eyebrow">TWO-STEP VERIFICATION</span>
+                <h2>Verify your identity</h2>
+                <p>
+                    Enter the security code sent to your registered email
+                    address to complete your sign-in.
+                </p>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+            {
+                <div class="twofa-message" role="alert">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M12 8v4m0 4h.01" />
+                    </svg>
+                    <span>@Model.ErrorMessage</span>
+                </div>
+            }
+
+            <div class="twofa-email-box">
+                <div class="twofa-email-icon">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="m3 7 9 6 9-6" />
+                    </svg>
+                </div>
+                <div class="twofa-email-details">
+                    <small>VERIFICATION EMAIL</small>
+                    <strong>@Model.MaskedEmail</strong>
+                </div>
+                <span class="twofa-email-status">Protected</span>
+            </div>
+
+            <form method="post" asp-page-handler="SendCode">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <input type="hidden" asp-for="RememberMe" />
+
+                <button type="submit" class="twofa-send-button">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 5h16v14H4z" />
+                        <path d="m4 7 8 6 8-6" />
+                    </svg>
+                    <span>Send verification code</span>
+                    <svg class="twofa-button-arrow" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                </button>
+            </form>
+
+            <div class="twofa-divider">
+                <span>ENTER YOUR SECURITY CODE</span>
+            </div>
+
+            <form method="post" asp-page-handler="Verify">
+                <input type="hidden" asp-for="ReturnUrl" />
+                <input type="hidden" asp-for="RememberMe" />
+
+                <div class="twofa-code-label">
+                    <label asp-for="Code">Six-digit verification code</label>
+                    <span>6 DIGITS</span>
+                </div>
+
+                <div class="twofa-code-wrap">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.7">
+                        <rect x="3" y="5" width="18" height="14" rx="2" />
+                        <path d="M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01" />
+                    </svg>
+
+                    <input asp-for="Code"
+                           id="twofaCode"
+                           type="text"
+                           placeholder="000000"
+                           inputmode="numeric"
+                           autocomplete="one-time-code"
+                           maxlength="6"
+                           minlength="6"
+                           pattern="[0-9]{6}"
+                           oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6)"
+                           required />
+                </div>
+
+                <span asp-validation-for="Code" class="twofa-validation"></span>
+
+                <button type="submit" class="twofa-verify-button">
+                    <span>Verify &amp; Sign In</span>
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m5 12 4 4L19 6" />
+                    </svg>
+                </button>
+            </form>
+
+            <div class="twofa-back-link">
+                <a asp-page="/Account/Login">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8"
+                         stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                    Back to Login
+                </a>
+            </div>
+
+            <div class="twofa-card-footer">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.7">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z" />
+                </svg>
+                Your verification is encrypted and protected.
+            </div>
+
+        </section>
+    </div>
+</div>

@@ -1,0 +1,132 @@
+
+@page
+@model SecureRecordsSystem.Pages.Account.EnableAuthenticatorModel
+
+@{
+    ViewData["Title"] = "Enable Two-Factor Authentication";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="text-center mb-4">
+                        <i class="bi bi-shield-lock text-primary"
+                           style="font-size: 3rem;"></i>
+
+                        <h2 class="fw-bold mt-3">
+                            Enable Two-Factor Authentication
+                        </h2>
+
+                        <p class="text-muted">
+                            Add an extra layer of protection to your account.
+                        </p>
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+
+                    <div class="alert alert-info">
+                        <strong>Step 1:</strong>
+                        Install Google Authenticator or Microsoft Authenticator
+                        on your mobile phone.
+                    </div>
+
+                    <h5 class="fw-bold">Step 2: Add your account</h5>
+
+                    <p>
+                        Open your authenticator app, choose the option to add
+                        an account manually, and enter the following details.
+                    </p>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">
+                            Account
+                        </label>
+                        <input class="form-control"
+                               value="@User.Identity?.Name"
+                               readonly />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">
+                            Your authenticator setup key
+                        </label>
+
+                        <div class="input-group">
+                            <input id="authenticatorKey"
+                                   class="form-control fw-bold"
+                                   value="@Model.SharedKey"
+                                   readonly />
+
+                            <button type="button"
+                                    class="btn btn-outline-primary"
+                                    onclick="copyAuthenticatorKey()">
+                                Copy
+                            </button>
+                        </div>
+
+                        <small class="text-muted">
+                            Keep this key private. Anyone who has it may be
+                            able to generate codes for your account.
+                        </small>
+                    </div>
+
+                    <div class="alert alert-light border">
+                        <strong>Account type:</strong> Time-based
+                        <br />
+                        <strong>Code length:</strong> 6 digits
+                    </div>
+
+                    <hr class="my-4" />
+
+                    <h5 class="fw-bold">Step 3: Verify your authenticator</h5>
+
+                    <p>
+                        Enter the current six-digit code shown in your
+                        authenticator app to complete setup.
+                    </p>
+
+                    <form method="post">
+                        <div class="mb-3">
+                            <label asp-for="Code" class="form-label">
+                                Six-digit verification code
+                            </label>
+
+                            <input asp-for="Code"
+                                   class="form-control form-control-lg text-center"
+                                   placeholder="000000"
+                                   inputmode="numeric"
+                                   autocomplete="one-time-code"
+                                   maxlength="10"
+                                   required />
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary btn-lg w-100">
+                            Verify and Enable 2FA
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function copyAuthenticatorKey() {
+            const key = document.getElementById("authenticatorKey").value;
+
+            navigator.clipboard.writeText(key)
+                .then(() => alert("Authenticator key copied."));
+        }
+    </script>
+}

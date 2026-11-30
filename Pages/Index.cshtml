@@ -1,0 +1,284 @@
+﻿
+@page
+@model SecureRecordsSystem.Pages.IndexModel
+
+@{
+    ViewData["Title"] = "Administrator Dashboard";
+}
+
+<div class="admin-dashboard">
+
+    <!-- Dashboard Header -->
+    <section class="dashboard-header">
+        <div>
+            <div class="dashboard-eyebrow">
+                <span class="header-indicator"></span>
+                SECURE RECORDS SYSTEM
+            </div>
+            <h1>Administrator Dashboard</h1>
+            <p>
+                Welcome back, <strong>@Model.AdministratorName</strong>.
+                Here's your system overview.
+            </p>
+        </div>
+
+        <div class="dashboard-header-actions">
+            <span class="admin-role">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2 20 5V11C20 16 16.5 20 12 22 7.5 20 4 16 4 11V5L12 2Z"
+                          fill="none" stroke="currentColor" stroke-width="1.7" />
+                    <path d="m8.5 12 2.2 2.2 4.8-5"
+                          fill="none" stroke="currentColor" stroke-width="1.7"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Administrator
+            </span>
+
+            <a asp-page="/Account/Logout" class="dashboard-signout">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M10 17 15 12 10 7 M15 12H3 M12 3H19A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H12"
+                          fill="none" stroke="currentColor" stroke-width="1.8"
+                          stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Sign Out
+            </a>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="dashboard-stats">
+
+        <article class="stat-card stat-users">
+            <div class="stat-top">
+                <span class="stat-label">Total Users</span>
+                <span class="stat-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M16 21V19A4 4 0 0 0 12 15H8A4 4 0 0 0 4 19V21 M10 11A4 4 0 1 0 10 3A4 4 0 0 0 10 11Z M20 8V14 M23 11H17"
+                              fill="none" stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+            </div>
+            <div class="stat-number">@Model.TotalUsers</div>
+            <div class="stat-description">Registered system accounts</div>
+            <div class="stat-bottom-line"></div>
+        </article>
+
+        <article class="stat-card stat-active">
+            <div class="stat-top">
+                <span class="stat-label">Active Users</span>
+                <span class="stat-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M20 6 9 17 4 12"
+                              fill="none" stroke="currentColor" stroke-width="2"
+                              stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+            </div>
+            <div class="stat-number">@Model.ActiveUsers</div>
+            <div class="stat-description">Accounts currently enabled</div>
+            <div class="stat-bottom-line"></div>
+        </article>
+
+        <article class="stat-card stat-inactive">
+            <div class="stat-top">
+                <span class="stat-label">Inactive Users</span>
+                <span class="stat-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"
+                                fill="none" stroke="currentColor" stroke-width="1.7" />
+                        <path d="M9 9 15 15 M15 9 9 15"
+                              fill="none" stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" />
+                    </svg>
+                </span>
+            </div>
+            <div class="stat-number">@Model.InactiveUsers</div>
+            <div class="stat-description">Accounts currently disabled</div>
+            <div class="stat-bottom-line"></div>
+        </article>
+
+    </section>
+
+    <!-- Main Dashboard Content -->
+    <section class="dashboard-main-grid">
+
+        <!-- System Management -->
+        <div class="dashboard-panel management-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-eyebrow">CONTROL CENTRE</span>
+                    <h2>System Management</h2>
+                    <p>Manage your organization's records and operations.</p>
+                </div>
+                <span class="panel-heading-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 5H20V19H4Z M8 9H16 M8 13H16 M8 17H13"
+                              fill="none" stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+            </div>
+
+            <div class="module-grid">
+
+                <!-- User Management -->
+                <a asp-page="/Admin/Users" class="dashboard-module">
+                    <span class="module-icon module-blue">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M16 21V19A4 4 0 0 0 12 15H8A4 4 0 0 0 4 19V21 M10 11A4 4 0 1 0 10 3A4 4 0 0 0 10 11Z M20 8V14 M23 11H17"
+                                  fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span class="module-content">
+                        <strong>User Management</strong>
+                        <span>Create, update, deactivate and manage user accounts and their roles.</span>
+                        <span class="module-action">Open module <span>→</span></span>
+                    </span>
+                    <span class="module-arrow">›</span>
+                </a>
+
+                <!-- Records Management -->
+                <a asp-page="/Records/Index" class="dashboard-module">
+                    <span class="module-icon module-gold">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 5H10L12 8H20V19H4Z M4 8H20"
+                                  fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span class="module-content">
+                        <strong>Records Management</strong>
+                        <span>Create, organize, retrieve and manage organizational records.</span>
+                        <span class="module-action">Open module <span>→</span></span>
+                    </span>
+                    <span class="module-arrow">›</span>
+                </a>
+
+                <!-- Audit Trail -->
+                <a asp-page="/Admin/AuditLogs" class="dashboard-module">
+                    <span class="module-icon module-purple">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 3H16L20 7V21H5Z M16 3V7H20 M9 12H16 M9 16H16"
+                                  fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span class="module-content">
+                        <strong>Audit Trail</strong>
+                        <span>Monitor user activities and track important system changes.</span>
+                        <span class="module-action">Open module <span>→</span></span>
+                    </span>
+                    <span class="module-arrow">›</span>
+                </a>
+
+                <!-- Backup and Restore -->
+                <a asp-page="/Admin/BackupRestore" class="dashboard-module">
+                    <span class="module-icon module-green">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 3V15 M7 10 12 15 17 10 M4 19V21H20V19"
+                                  fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span class="module-content">
+                        <strong>Backup &amp; Restore</strong>
+                        <span>Create and verify database backups and protect system data.</span>
+                        <span class="module-action">Open module <span>→</span></span>
+                    </span>
+                    <span class="module-arrow">›</span>
+                </a>
+
+                <!-- Security Diagnostics -->
+                <a asp-page="/Admin/SecurityDiagnostics" class="dashboard-module">
+                    <span class="module-icon module-red">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2 20 5V11C20 16 16.5 20 12 22 7.5 20 4 16 4 11V5L12 2Z"
+                                  fill="none" stroke="currentColor" stroke-width="1.7" />
+                            <path d="m8.5 12 2.2 2.2 4.8-5"
+                                  fill="none" stroke="currentColor" stroke-width="1.7"
+                                  stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <span class="module-content">
+                        <strong>Security Diagnostics</strong>
+                        <span>Monitor password hashing, salt protection and pepper configuration.</span>
+                        <span class="module-action">Open module <span>→</span></span>
+                    </span>
+                    <span class="module-arrow">›</span>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Security Overview -->
+        <aside class="dashboard-panel security-panel">
+            <div class="panel-heading">
+                <div>
+                    <span class="panel-eyebrow">SYSTEM PROTECTION</span>
+                    <h2>Security Overview</h2>
+                    <p>Key security features configured.</p>
+                </div>
+                <span class="security-shield-icon">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 2 20 5V11C20 16 16.5 20 12 22 7.5 20 4 16 4 11V5L12 2Z"
+                              fill="none" stroke="currentColor" stroke-width="1.7" />
+                        <path d="m8.5 12 2.2 2.2 4.8-5"
+                              fill="none" stroke="currentColor" stroke-width="1.7"
+                              stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+            </div>
+
+            <div class="security-list">
+
+                <div class="security-item">
+                    <span class="security-check">✓</span>
+                    <div>
+                        <strong>Email Confirmation</strong>
+                        <p>Administrator email verified.</p>
+                    </div>
+                </div>
+
+                <div class="security-item">
+                    <span class="security-check">✓</span>
+                    <div>
+                        <strong>Password Protection</strong>
+                        <p>ASP.NET Core Identity password hashing enabled.</p>
+                    </div>
+                </div>
+
+                <div class="security-item">
+                    <span class="security-check">✓</span>
+                    <div>
+                        <strong>Account Lockout</strong>
+                        <p>Protection against repeated failed login attempts.</p>
+                    </div>
+                </div>
+
+                <div class="security-item">
+                    <span class="security-check">✓</span>
+                    <div>
+                        <strong>Two-Factor Authentication</strong>
+                        <p>Email verification codes required during sign-in.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="security-panel-footer">
+                <span class="security-footer-dot"></span>
+                Security features configured
+            </div>
+        </aside>
+
+    </section>
+
+    <!-- Dashboard Footer -->
+    <footer class="dashboard-footer">
+        <span>SECURE RECORDS SYSTEM</span>
+        <span>Administrator Control Panel · 2026</span>
+    </footer>
+
+</div>

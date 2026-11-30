@@ -1,0 +1,308 @@
+
+@page
+@model SecureRecordsSystem.Pages.Account.LoginModel
+
+@{
+    ViewData["Title"] = "Secure Access";
+    Layout = "_Layout";
+}
+
+<div class="secure-login">
+
+    <!-- Animated security background -->
+    <div class="login-atmosphere">
+        <div class="ambient-glow glow-one"></div>
+        <div class="ambient-glow glow-two"></div>
+        <div class="ambient-grid"></div>
+    </div>
+
+    <div class="login-content">
+
+        <!-- Left security presentation -->
+        <section class="login-showcase">
+
+            <div class="login-brand">
+                <div class="brand-emblem">
+                    <svg viewBox="0 0 64 64" aria-hidden="true">
+                        <path d="M32 5 53 13V29C53 43 44 53 32 59 20 53 11 43 11 29V13L32 5Z"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="3" />
+                        <path d="m22 32 7 7 14-16"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="3.5"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="brand-name">SECURE<span>RECORDS</span></span>
+                    <span class="brand-caption">INFORMATION MANAGEMENT SYSTEM</span>
+                </div>
+            </div>
+
+            <div class="showcase-message">
+                <span class="showcase-eyebrow">
+                    <span class="live-indicator"></span>
+                    TRUSTED. PROTECTED. ORGANIZED.
+                </span>
+
+                <h1>
+                    Protecting what<br />
+                    <span>matters most.</span>
+                </h1>
+
+                <p>
+                    A secure environment for managing, protecting and
+                    preserving your organization's valuable records.
+                </p>
+
+                <div class="security-visual">
+                    <div class="orbit orbit-one"></div>
+                    <div class="orbit orbit-two"></div>
+                    <div class="orbit orbit-three"></div>
+
+                    <div class="security-core">
+                        <svg viewBox="0 0 100 100" aria-hidden="true">
+                            <path d="M50 8 83 20V46C83 68 69 84 50 93 31 84 17 68 17 46V20L50 8Z"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="3" />
+                            <path d="m34 49 11 11 23-25"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="4"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round" />
+                        </svg>
+                    </div>
+
+                    <span class="orbit-dot dot-one"></span>
+                    <span class="orbit-dot dot-two"></span>
+                    <span class="orbit-dot dot-three"></span>
+                </div>
+
+                <div class="showcase-features">
+                    <div>
+                        <span class="feature-icon">01</span>
+                        <span>Secure Access</span>
+                    </div>
+                    <div>
+                        <span class="feature-icon">02</span>
+                        <span>Protected Records</span>
+                    </div>
+                    <div>
+                        <span class="feature-icon">03</span>
+                        <span>Accountability</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="showcase-footer">
+                <span>BUILT FOR SECURITY AND TRUST</span>
+                <span>SECURE RECORDS SYSTEM</span>
+            </div>
+
+        </section>
+
+        <!-- Right login panel -->
+        <section class="login-form-section">
+
+            <div class="login-card">
+
+                <div class="login-card-heading">
+                    <div class="login-card-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 2 20 5V11C20 16 16.5 20 12 22 7.5 20 4 16 4 11V5L12 2Z"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="1.7" />
+                            <path d="m8.5 12 2.2 2.2 4.8-5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="1.7"
+                                  stroke-linecap="round"
+                                  stroke-linejoin="round" />
+                        </svg>
+                    </div>
+
+                    <span class="login-overline">SECURE AUTHENTICATION</span>
+
+                    <h2>Welcome back</h2>
+
+                    <p>Sign in to securely access your workspace.</p>
+                </div>
+
+                <form method="post">
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="text-danger mb-3">
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+                    {
+                        <div class="alert alert-danger login-error" role="alert">
+                            @Model.ErrorMessage
+                        </div>
+                    }
+
+                    <div class="login-field">
+                        <label asp-for="Email">Email Address</label>
+
+                        <div class="login-input-wrap">
+                            <span class="input-symbol">✉</span>
+                            <input asp-for="Email"
+                                   type="email"
+                                   placeholder="Enter your email address"
+                                   autocomplete="username"
+                                   required />
+                        </div>
+
+                        <span asp-validation-for="Email"
+                              class="text-danger small"></span>
+                    </div>
+
+<div class="login-field">
+    <label asp-for="Password">Password</label>
+    <div class="login-input-wrap">
+        <span class="input-symbol">⌑</span>
+        <input asp-for="Password"
+               id="loginPassword"
+               type="password"
+               placeholder="Enter your password"
+               autocomplete="current-password"
+               required />
+
+        <button type="button"
+                class="password-toggle"
+                id="togglePassword"
+                aria-label="Show password"
+                aria-pressed="false">
+            <svg id="passwordEyeIcon"
+                 viewBox="0 0 24 24"
+                 aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7" />
+                <circle cx="12" cy="12" r="3"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7" />
+            </svg>
+        </button>
+    </div>
+    <span asp-validation-for="Password" class="text-danger small"></span>
+</div>
+
+
+                    <div class="login-options">
+                        <div class="form-check">
+                            <input asp-for="RememberMe"
+                                   class="form-check-input" />
+
+                            <label asp-for="RememberMe"
+                                   class="form-check-label">
+                                Remember me
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="secure-signin-button">
+                        <span>Sign In Securely</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                </form>
+
+                <div class="login-assurance">
+                    <span class="assurance-icon">✓</span>
+                    Your connection is protected
+                </div>
+
+                <div class="login-card-footer">
+                    Authorized personnel only. Contact your Administrator
+                    if you need assistance.
+                </div>
+
+            </div>
+
+            <div class="mobile-login-footer">
+                © 2026 Secure Records System
+            </div>
+
+        </section>
+
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const passwordInput = document.getElementById("loginPassword");
+            const toggleButton = document.getElementById("togglePassword");
+            const eyeIcon = document.getElementById("passwordEyeIcon");
+
+            if (!passwordInput || !toggleButton || !eyeIcon) {
+                return;
+            }
+
+            toggleButton.addEventListener("click", function () {
+                const isPasswordVisible = passwordInput.type === "password";
+
+                passwordInput.type = isPasswordVisible ? "text" : "password";
+
+                toggleButton.setAttribute(
+                    "aria-label",
+                    isPasswordVisible ? "Hide password" : "Show password"
+                );
+
+                toggleButton.setAttribute(
+                    "aria-pressed",
+                    isPasswordVisible ? "true" : "false"
+                );
+
+                toggleButton.title = isPasswordVisible
+                    ? "Hide password"
+                    : "Show password";
+
+                if (isPasswordVisible) {
+                    eyeIcon.innerHTML = `
+                        <path d="M3 3 21 21"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round" />
+                        <path d="M10.6 5.2A10.8 10.8 0 0 1 12 5
+                                 c6.4 0 10 7 10 7a16 16 0 0 1-4.1 4.8
+                                 M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7
+                                 c1.5 0 2.8-.4 4-1"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7"
+                              stroke-linecap="round"
+                              stroke-linejoin="round" />
+                    `;
+                } else {
+                    eyeIcon.innerHTML = `
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="1.7" />
+                        <circle cx="12" cy="12" r="3"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.7" />
+                    `;
+                }
+            });
+        });
+    </script>
+}
+

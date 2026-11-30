@@ -1,0 +1,228 @@
+
+@page "{id:int}"
+@model SecureRecordsSystem.Pages.Records.DetailsModel
+
+@{
+    ViewData["Title"] = "Record Details";
+    var record = Model.Record!;
+
+    var statusClass = record.Status switch
+    {
+        "Active" => "record-detail-status-active",
+        "Pending Review" => "record-detail-status-pending",
+        "Draft" => "record-detail-status-draft",
+        "Approved" => "record-detail-status-approved",
+        "Rejected" => "record-detail-status-rejected",
+        "Closed" => "record-detail-status-closed",
+        _ => "record-detail-status-default"
+    };
+}
+
+<div class="record-details-page">
+
+    <div class="record-details-header">
+        <div>
+            <div class="record-details-eyebrow">RECORDS MANAGEMENT</div>
+            <h1>Record Details</h1>
+            <p>View the complete information, ownership and history details for this record.</p>
+        </div>
+
+        <div class="record-details-actions">
+
+            @if (!record.IsArchived &&
+                (User.IsInRole("Administrator") ||
+                 User.IsInRole("Records Officer")))
+            {
+                <a asp-page="./Edit"
+                   asp-route-id="@record.Id"
+                   class="record-detail-btn record-detail-btn-primary">
+                    <span>✎</span>
+                    Edit Record
+                </a>
+
+                <form method="post"
+                      asp-page="./Archive"
+                      asp-route-id="@record.Id"
+                      onsubmit="return confirm('Are you sure you want to archive this record?');">
+                    @Html.AntiForgeryToken()
+
+                    <button type="submit"
+                            class="record-detail-btn record-detail-btn-warning">
+                        <span>▣</span>
+                        Archive Record
+                    </button>
+                </form>
+            }
+
+            <a asp-page="./Index"
+               class="record-detail-btn record-detail-btn-light">
+                <span>←</span>
+                Back to Records
+            </a>
+        </div>
+    </div>
+
+    <section class="record-detail-hero">
+
+        <div class="record-detail-hero-main">
+            <div class="record-detail-reference-label">RECORD REFERENCE</div>
+
+            <div class="record-detail-reference">
+                @record.RecordNumber
+            </div>
+
+            <h2>@record.Title</h2>
+
+            <p>
+                @record.Category
+                <span class="record-detail-separator">•</span>
+                @record.Department
+            </p>
+        </div>
+
+        <div class="record-detail-hero-status">
+            <span class="record-detail-status @statusClass">
+                @record.Status
+            </span>
+
+            @if (record.IsArchived)
+            {
+                <span class="record-detail-status record-detail-status-archived">
+                    Archived
+                </span>
+            }
+            else
+            {
+                <span class="record-detail-status record-detail-status-current">
+                    Current Record
+                </span>
+            }
+        </div>
+
+        <div class="record-detail-hero-decoration"></div>
+    </section>
+
+    <div class="record-detail-content-grid">
+
+        <section class="record-detail-card record-detail-general">
+
+            <div class="record-detail-card-heading">
+                <div class="record-detail-heading-icon">▤</div>
+                <div>
+                    <h3>General Information</h3>
+                    <p>Core information associated with this record</p>
+                </div>
+            </div>
+
+            <div class="record-detail-fields">
+
+                <div class="record-detail-field">
+                    <span>Record Title</span>
+                    <strong>@record.Title</strong>
+                </div>
+
+                <div class="record-detail-field">
+                    <span>Category</span>
+                    <strong>@record.Category</strong>
+                </div>
+
+                <div class="record-detail-field">
+                    <span>Department</span>
+                    <strong>@record.Department</strong>
+                </div>
+
+                <div class="record-detail-field">
+                    <span>Current Status</span>
+                    <strong>@record.Status</strong>
+                </div>
+
+            </div>
+
+            <div class="record-detail-description">
+                <div class="record-detail-description-heading">
+                    <span>Description</span>
+                </div>
+
+                <div class="record-detail-description-content">@(string.IsNullOrWhiteSpace(record.Description)
+                    ? "No description provided."
+                    : record.Description)</div>
+            </div>
+
+        </section>
+
+        <section class="record-detail-card record-detail-ownership">
+
+            <div class="record-detail-card-heading">
+                <div class="record-detail-heading-icon">◉</div>
+                <div>
+                    <h3>Record Information</h3>
+                    <p>Ownership and record activity details</p>
+                </div>
+            </div>
+
+            <div class="record-detail-owner">
+                <div class="record-detail-owner-avatar">
+                    @(string.IsNullOrWhiteSpace(record.CreatedByUser?.FullName)
+                        ? "U"
+                        : record.CreatedByUser.FullName.Substring(0, 1).ToUpper())
+                </div>
+
+                <div>
+                    <span>CREATED BY</span>
+                    <strong>
+                        @(record.CreatedByUser?.FullName ?? "Unknown User")
+                    </strong>
+                </div>
+            </div>
+
+            <div class="record-detail-timeline">
+
+                <div class="record-detail-timeline-item">
+                    <span class="record-detail-timeline-dot"></span>
+                    <div>
+                        <span>Date Created</span>
+                        <strong>
+                            @record.CreatedAt.ToLocalTime().ToString("dd MMMM yyyy, hh:mm tt")
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="record-detail-timeline-item">
+                    <span class="record-detail-timeline-dot"></span>
+                    <div>
+                        <span>Last Updated</span>
+                        <strong>
+                            @(record.UpdatedAt.HasValue
+                                ? record.UpdatedAt.Value.ToLocalTime().ToString("dd MMMM yyyy, hh:mm tt")
+                                : "Not updated")
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="record-detail-timeline-item">
+                    <span class="record-detail-timeline-dot"></span>
+                    <div>
+                        <span>Archive Status</span>
+                        <strong class="@(record.IsArchived ? "record-detail-archived-text" : "record-detail-active-text")">
+                            @(record.IsArchived ? "Archived" : "Not archived")
+                        </strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="record-detail-security-note">
+                <span>◆</span>
+                Record information is protected by role-based access controls and system auditing.
+            </div>
+
+        </section>
+
+    </div>
+
+    <div class="record-detail-bottom">
+        <span>SECURE RECORDS MANAGEMENT SYSTEM</span>
+        <span>Record Reference: @record.RecordNumber</span>
+    </div>
+
+</div>

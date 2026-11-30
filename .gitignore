@@ -1,0 +1,47 @@
+﻿# Build output
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+TestResults/
+coverage/
+# Visual Studio and IDE files
+.vs/
+.idea/
+*.user
+*.suo
+# User-specific settings and secrets
+secrets.json
+appsettings.Development.json
+appsettings.Local.json
+.env
+.env.*
+!.env.example
+# Database files and backups
+*.mdf
+*.ldf
+*.bak
+*.sqlite
+*.db
+*.sql
+# Certificates and private keys
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+*.cer
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+# Operating system files
+.DS_Store
+Thumbs.db
+# Local project backups
+ProjectBackups/
+# Publishing profiles and credentials
+*.publishsettings
+*.pubxml.user
+Properties/PublishProfiles/

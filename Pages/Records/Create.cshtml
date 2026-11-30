@@ -1,0 +1,207 @@
+
+@page
+@model SecureRecordsSystem.Pages.Records.CreateModel
+
+@{
+    ViewData["Title"] = "Create Record";
+}
+
+<div class="record-create-page">
+
+    <!-- Header -->
+    <div class="record-create-header">
+        <div>
+            <span class="record-create-eyebrow">RECORDS ADMINISTRATION</span>
+            <h1>Create New Record</h1>
+            <p>Register a new organizational record securely.</p>
+        </div>
+
+        <a asp-page="./Index" class="record-create-back">
+            <span>←</span>
+            Back to Records
+        </a>
+    </div>
+
+    <div class="record-create-layout">
+
+        <!-- Main Form -->
+        <section class="record-create-card">
+
+            <div class="record-create-card-heading">
+                <div>
+                    <h3>Record Information</h3>
+                    <p>Complete the information below to register your record.</p>
+                </div>
+
+                <span class="record-create-heading-icon">01</span>
+            </div>
+
+            <form method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="record-create-validation-summary"
+                     role="alert"></div>
+
+                <!-- Record Reference -->
+                <div class="record-create-field record-reference-field">
+                    <label>Record Reference</label>
+
+                    <div class="record-reference-display">
+                        <span class="record-reference-icon">ID</span>
+                        <input value="Generated automatically when saved"
+                               disabled />
+                        <span class="record-reference-badge">AUTO</span>
+                    </div>
+
+                    <small>
+                        A unique record number will be assigned automatically.
+                    </small>
+                </div>
+
+                <!-- Title -->
+                <div class="record-create-field">
+                    <label asp-for="Input.Title"></label>
+
+                    <input asp-for="Input.Title"
+                           placeholder="Enter the record title"
+                           maxlength="200" />
+
+                    <span asp-validation-for="Input.Title"
+                          class="record-create-error"></span>
+                </div>
+
+                <!-- Description -->
+                <div class="record-create-field">
+                    <label asp-for="Input.Description"></label>
+
+                    <textarea asp-for="Input.Description"
+                              rows="5"
+                              maxlength="2000"
+                              placeholder="Provide a description of this record..."></textarea>
+
+                    <span asp-validation-for="Input.Description"
+                          class="record-create-error"></span>
+
+                    <small>Maximum 2,000 characters.</small>
+                </div>
+
+                <!-- Category and Department -->
+                <div class="record-create-fields-row">
+
+                    <div class="record-create-field">
+                        <label asp-for="Input.Category"></label>
+
+                        <input asp-for="Input.Category"
+                               placeholder="e.g. Finance, Personnel"
+                               maxlength="100" />
+
+                        <span asp-validation-for="Input.Category"
+                              class="record-create-error"></span>
+                    </div>
+
+                    <div class="record-create-field">
+                        <label asp-for="Input.Department"></label>
+
+                        <input asp-for="Input.Department"
+                               placeholder="Enter department"
+                               maxlength="100" />
+
+                        <span asp-validation-for="Input.Department"
+                              class="record-create-error"></span>
+                    </div>
+
+                </div>
+
+                <!-- Status -->
+                <div class="record-create-field">
+                    <label asp-for="Input.Status"></label>
+
+                    <select asp-for="Input.Status">
+                        <option value="Draft">Draft</option>
+                        <option value="Pending Review">Pending Review</option>
+                        <option value="Active">Active</option>
+                    </select>
+
+                    <span asp-validation-for="Input.Status"
+                          class="record-create-error"></span>
+
+                    <small>
+                        Choose the initial status of this record.
+                    </small>
+                </div>
+
+                <div class="record-create-form-footer">
+
+                    <a asp-page="./Index" class="record-create-cancel">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="record-create-submit">
+                        <span>+</span>
+                        Create Record
+                    </button>
+
+                </div>
+
+            </form>
+        </section>
+
+        <!-- Information Panel -->
+        <aside class="record-create-info">
+
+            <div class="record-create-info-icon">✓</div>
+
+            <span class="record-create-info-eyebrow">
+                SECURE RECORDS SYSTEM
+            </span>
+
+            <h3>Register with Confidence</h3>
+
+            <p>
+                Every record created is assigned a unique reference
+                and tracked within the system.
+            </p>
+
+            <div class="record-create-info-divider"></div>
+
+            <div class="record-create-info-item">
+                <span class="record-create-info-number">01</span>
+                <div>
+                    <h4>Unique Identification</h4>
+                    <p>Automatic record reference generation.</p>
+                </div>
+            </div>
+
+            <div class="record-create-info-item">
+                <span class="record-create-info-number">02</span>
+                <div>
+                    <h4>Audit Tracking</h4>
+                    <p>Record creation is logged in the audit trail.</p>
+                </div>
+            </div>
+
+            <div class="record-create-info-item">
+                <span class="record-create-info-number">03</span>
+                <div>
+                    <h4>Access Protection</h4>
+                    <p>Record creation is restricted to authorized roles.</p>
+                </div>
+            </div>
+
+            <div class="record-create-security-note">
+                <strong>Security Reminder</strong>
+                <p>
+                    Enter accurate information and select the appropriate
+                    department and record status before submitting.
+                </p>
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

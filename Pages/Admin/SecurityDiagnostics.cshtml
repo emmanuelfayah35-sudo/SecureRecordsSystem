@@ -1,0 +1,269 @@
+
+@page
+@model SecureRecordsSystem.Pages.Admin.SecurityDiagnosticsModel
+
+@{
+    ViewData["Title"] = "Security Diagnostics";
+
+    var pepperPercentage = Model.AccountsWithPasswordHashes == 0
+        ? 0
+        : (double)Model.PepperProtectedAccounts / Model.AccountsWithPasswordHashes * 100;
+
+    var legacyPercentage = Model.AccountsWithPasswordHashes == 0
+        ? 0
+        : (double)Model.LegacyAccounts / Model.AccountsWithPasswordHashes * 100;
+
+    var saltPercentage = Model.AccountsWithPasswordHashes == 0
+        ? 0
+        : (double)Model.SaltProtectedAccounts / Model.AccountsWithPasswordHashes * 100;
+}
+
+<div class="diagnostics-page">
+
+    <div class="diagnostics-header">
+        <div>
+            <div class="diagnostics-eyebrow">SYSTEM SECURITY CENTER</div>
+            <h1>Security Diagnostics</h1>
+            <p>Monitor password protection, account security and configuration health.</p>
+        </div>
+
+        <a asp-page="/Index" class="diagnostics-back-button">
+            <span aria-hidden="true">←</span>
+            Dashboard
+        </a>
+    </div>
+
+    <section class="diagnostics-health-card">
+
+        <div class="diagnostics-health-main">
+            <div class="diagnostics-shield-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+
+            <div>
+                <div class="diagnostics-eyebrow">PASSWORD PROTECTION STATUS</div>
+                <h2>Security Health Overview</h2>
+                <p>Current password protection configuration and account status.</p>
+            </div>
+        </div>
+
+        @if (Model.PasswordProtectionHealthy)
+        {
+            <div class="diagnostics-health-status diagnostics-healthy">
+                <span class="diagnostics-status-dot"></span>
+                Healthy
+            </div>
+        }
+        else
+        {
+            <div class="diagnostics-health-status diagnostics-attention">
+                <span class="diagnostics-status-dot"></span>
+                Attention Required
+            </div>
+        }
+
+    </section>
+
+    <section class="diagnostics-stat-grid">
+
+        <div class="diagnostics-stat-card">
+            <div class="diagnostics-stat-icon diagnostics-icon-blue">U</div>
+            <div class="diagnostics-stat-label">TOTAL ACCOUNTS</div>
+            <div class="diagnostics-stat-value">@Model.TotalAccounts</div>
+            <div class="diagnostics-stat-caption">Registered system accounts</div>
+        </div>
+
+        <div class="diagnostics-stat-card">
+            <div class="diagnostics-stat-icon diagnostics-icon-green">P</div>
+            <div class="diagnostics-stat-label">PEPPER-PROTECTED</div>
+            <div class="diagnostics-stat-value">@Model.PepperProtectedAccounts</div>
+            <div class="diagnostics-stat-caption">Using P1 password protection</div>
+        </div>
+
+        <div class="diagnostics-stat-card">
+            <div class="diagnostics-stat-icon diagnostics-icon-gold">L</div>
+            <div class="diagnostics-stat-label">LEGACY ACCOUNTS</div>
+            <div class="diagnostics-stat-value">@Model.LegacyAccounts</div>
+            <div class="diagnostics-stat-caption">Awaiting password migration</div>
+        </div>
+
+        <div class="diagnostics-stat-card">
+            <div class="diagnostics-stat-icon diagnostics-icon-red">!</div>
+            <div class="diagnostics-stat-label">UNRECOGNIZED HASHES</div>
+            <div class="diagnostics-stat-value">@Model.UnrecognizedHashes</div>
+            <div class="diagnostics-stat-caption">Require investigation if present</div>
+        </div>
+
+    </section>
+
+    <div class="diagnostics-content-grid">
+
+        <section class="diagnostics-panel">
+            <div class="diagnostics-panel-heading">
+                <div>
+                    <div class="diagnostics-eyebrow">PASSWORD CONFIGURATION</div>
+                    <h2>Security Components</h2>
+                </div>
+                <span class="diagnostics-panel-symbol">◈</span>
+            </div>
+
+            <div class="diagnostics-component-list">
+
+                <div class="diagnostics-component">
+                    <div class="diagnostics-component-info">
+                        <strong>PBKDF2 Password Hashing</strong>
+                        <p>ASP.NET Core Identity password hashing.</p>
+                    </div>
+                    <span class="diagnostics-tag diagnostics-tag-success">
+                        <span class="diagnostics-status-dot"></span>
+                        Enabled
+                    </span>
+                </div>
+
+                <div class="diagnostics-component">
+                    <div class="diagnostics-component-info">
+                        <strong>Random Salt Protection</strong>
+                        <p>Expected Identity V3 salt structure.</p>
+                    </div>
+                    <span class="diagnostics-tag @(Model.SaltProtectedAccounts == Model.AccountsWithPasswordHashes ? "diagnostics-tag-success" : "diagnostics-tag-warning")">
+                        @Model.SaltProtectedAccounts / @Model.AccountsWithPasswordHashes
+                    </span>
+                </div>
+
+                <div class="diagnostics-component">
+                    <div class="diagnostics-component-info">
+                        <strong>Secret Pepper</strong>
+                        <p>Stored outside the application database.</p>
+                    </div>
+
+                    @if (Model.PepperConfigured)
+                    {
+                        <span class="diagnostics-tag diagnostics-tag-success">
+                            <span class="diagnostics-status-dot"></span>
+                            Configured
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="diagnostics-tag diagnostics-tag-danger">
+                            Not Configured
+                        </span>
+                    }
+                </div>
+
+                <div class="diagnostics-component">
+                    <div class="diagnostics-component-info">
+                        <strong>Pepper Hash Version</strong>
+                        <p>Current password protection format.</p>
+                    </div>
+                    <span class="diagnostics-tag diagnostics-tag-blue">P1</span>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="diagnostics-panel">
+            <div class="diagnostics-panel-heading">
+                <div>
+                    <div class="diagnostics-eyebrow">ACCOUNT MIGRATION</div>
+                    <h2>Password Migration Summary</h2>
+                </div>
+                <span class="diagnostics-panel-symbol">↗</span>
+            </div>
+
+            <div class="diagnostics-progress-section">
+                <div class="diagnostics-progress-heading">
+                    <span>Pepper-protected accounts</span>
+                    <strong>@Model.PepperProtectedAccounts / @Model.AccountsWithPasswordHashes</strong>
+                </div>
+                <div class="diagnostics-progress-track">
+                    <div class="diagnostics-progress-fill diagnostics-progress-green"
+                         style="width: @pepperPercentage.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)%">
+                    </div>
+                </div>
+                <div class="diagnostics-progress-caption">
+                    @pepperPercentage.ToString("0.0")% of accounts with password hashes
+                </div>
+            </div>
+
+            <div class="diagnostics-progress-section">
+                <div class="diagnostics-progress-heading">
+                    <span>Legacy password hashes</span>
+                    <strong>@Model.LegacyAccounts / @Model.AccountsWithPasswordHashes</strong>
+                </div>
+                <div class="diagnostics-progress-track">
+                    <div class="diagnostics-progress-fill diagnostics-progress-gold"
+                         style="width: @legacyPercentage.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)%">
+                    </div>
+                </div>
+                <div class="diagnostics-progress-caption">
+                    @legacyPercentage.ToString("0.0")% awaiting automatic migration
+                </div>
+            </div>
+
+            <div class="diagnostics-progress-section">
+                <div class="diagnostics-progress-heading">
+                    <span>Recognized salt structures</span>
+                    <strong>@Model.SaltProtectedAccounts / @Model.AccountsWithPasswordHashes</strong>
+                </div>
+                <div class="diagnostics-progress-track">
+                    <div class="diagnostics-progress-fill diagnostics-progress-blue"
+                         style="width: @saltPercentage.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)%">
+                    </div>
+                </div>
+                <div class="diagnostics-progress-caption">
+                    @saltPercentage.ToString("0.0")% with expected Identity V3 structure
+                </div>
+            </div>
+
+            <div class="diagnostics-migration-note">
+                <span>i</span>
+                <p>
+                    Existing legacy password hashes are upgraded automatically
+                    when users successfully authenticate.
+                </p>
+            </div>
+        </section>
+
+    </div>
+
+    @if (Model.UnrecognizedHashes > 0)
+    {
+        <div class="diagnostics-warning">
+            <div class="diagnostics-warning-icon">!</div>
+            <div>
+                <strong>Security Attention Required</strong>
+                <p>
+                    @Model.UnrecognizedHashes password hash(es) have an
+                    unrecognized format. Investigate before making password-security changes.
+                </p>
+            </div>
+        </div>
+    }
+
+    <section class="diagnostics-privacy-card">
+        <div class="diagnostics-privacy-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                 aria-hidden="true">
+                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+                <path d="M12 14v3"/>
+            </svg>
+        </div>
+        <div>
+            <strong>Security and Privacy Protection</strong>
+            <p>
+                This dashboard displays security configuration and account statistics only.
+                Actual passwords, password hashes, random salts and secret pepper values
+                are never displayed.
+            </p>
+        </div>
+    </section>
+
+</div>

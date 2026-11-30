@@ -1,0 +1,232 @@
+
+@page
+@model SecureRecordsSystem.Pages.Admin.AuditLogsModel
+
+@{
+    ViewData["Title"] = "Audit Trail";
+}
+
+<div class="audit-page">
+
+    <!-- Page Header -->
+    <div class="audit-header">
+        <div class="audit-heading">
+            <div class="audit-heading-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                    <path d="m9 12 2 2 4-4" />
+                </svg>
+            </div>
+
+            <div>
+                <span class="audit-eyebrow">SYSTEM SECURITY & MONITORING</span>
+                <h1>Audit Trail</h1>
+                <p>Monitor activities and changes performed within the system.</p>
+            </div>
+        </div>
+
+        <a asp-page="/Index" class="audit-back-button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m15 18-6-6 6-6" />
+                <path d="M9 12h12" />
+            </svg>
+            Dashboard
+        </a>
+    </div>
+
+    <!-- Audit Summary -->
+    <div class="audit-summary-card">
+        <div class="audit-summary-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 6h13M8 12h13M8 18h13" />
+                <path d="M3 6h.01M3 12h.01M3 18h.01" />
+            </svg>
+        </div>
+
+        <div>
+            <span class="audit-summary-label">TOTAL AUDIT ENTRIES</span>
+            <div class="audit-summary-number">@Model.TotalEntries</div>
+            <span class="audit-summary-description">
+                Recorded system activities
+            </span>
+        </div>
+    </div>
+
+    <!-- Search and Filters -->
+    <div class="audit-filter-card">
+        <div class="audit-filter-heading">
+            <div class="audit-filter-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 5h16M7 12h10m-7 7h4" />
+                </svg>
+                <h2>Search & Filter Activities</h2>
+            </div>
+            <span>Find specific system events</span>
+        </div>
+
+        <form method="get" class="audit-filter-form">
+
+            <div class="audit-search-field">
+                <label for="auditSearch">Search activities</label>
+                <div class="audit-input-wrapper">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m16 16 4 4" />
+                    </svg>
+
+                    <input type="text"
+                           id="auditSearch"
+                           name="searchTerm"
+                           value="@Model.SearchTerm"
+                           placeholder="Search user, action, record or details..." />
+                </div>
+            </div>
+
+            <div class="audit-action-field">
+                <label for="auditAction">Filter by action</label>
+                <select id="auditAction" name="selectedAction">
+                    <option value="">All actions</option>
+
+                    @foreach (var action in Model.AvailableActions)
+                    {
+                        <option value="@action"
+                                selected="@(Model.SelectedAction == action)">
+                            @action
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="audit-filter-actions">
+                <button type="submit" class="audit-search-button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m16 16 4 4" />
+                    </svg>
+                    Search
+                </button>
+
+                <a asp-page="./AuditLogs" class="audit-clear-button">
+                    Clear
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Activity History -->
+    <div class="audit-history-card">
+
+        <div class="audit-history-header">
+            <div>
+                <h2>System Activity History</h2>
+                <p>Chronological record of actions performed within the system.</p>
+            </div>
+
+            <div class="audit-history-meta">
+                <span class="audit-live-dot"></span>
+                Latest activities first
+            </div>
+        </div>
+
+        @if (!Model.AuditLogs.Any())
+        {
+            <div class="audit-empty-state">
+                <div class="audit-empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                        <path d="M9 12h6" />
+                    </svg>
+                </div>
+
+                <h3>No Audit Entries Found</h3>
+                <p>
+                    No activities match your search criteria.
+                    Try changing your search or clearing the filters.
+                </p>
+
+                <a asp-page="./AuditLogs" class="audit-empty-button">
+                    Clear All Filters
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="audit-table-wrapper">
+                <table class="audit-table">
+                    <thead>
+                        <tr>
+                            <th>DATE & TIME (UTC)</th>
+                            <th>USER</th>
+                            <th>ACTION</th>
+                            <th>ENTITY</th>
+                            <th>ENTITY ID</th>
+                            <th>ACTIVITY DETAILS</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var log in Model.AuditLogs)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="audit-timestamp">
+                                        @log.Timestamp.ToString("dd MMM yyyy")
+                                    </span>
+                                    <span class="audit-time">
+                                        @log.Timestamp.ToString("HH:mm:ss")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="audit-user">
+                                        @log.UserName
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="audit-action-badge">
+                                        <span class="audit-action-dot"></span>
+                                        @log.Action
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="audit-entity">
+                                        @log.EntityType
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="audit-entity-id">
+                                        @log.EntityId
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="audit-details">
+                                        @log.Details
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+
+        <div class="audit-history-footer">
+            <span>SECURE RECORDS MANAGEMENT SYSTEM</span>
+            <span>Showing up to 500 matching entries</span>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,279 @@
+
+@page
+@model SecureRecordsSystem.Pages.Records.IndexModel
+
+@{
+    ViewData["Title"] = "Records Management";
+}
+
+<div class="records-page">
+
+    <!-- Page Header -->
+    <div class="records-header">
+        <div>
+            <span class="records-eyebrow">RECORDS ADMINISTRATION</span>
+            <h1>Records Management</h1>
+            <p>
+                Create, search, review and manage organizational records.
+            </p>
+        </div>
+
+        @if (User.IsInRole("Administrator") ||
+             User.IsInRole("Records Officer"))
+        {
+            <a asp-page="/Records/Create" class="records-create-button">
+                <span class="records-create-icon">+</span>
+                Create New Record
+            </a>
+        }
+    </div>
+
+    <!-- Statistics -->
+    <div class="records-stats-grid">
+
+        <div class="records-stat-card total">
+            <div class="records-stat-top">
+                <span>Total Records</span>
+                <div class="records-stat-icon">01</div>
+            </div>
+            <h2>@Model.TotalRecords</h2>
+            <p>Records available to you</p>
+        </div>
+
+        <div class="records-stat-card active">
+            <div class="records-stat-top">
+                <span>Active Records</span>
+                <div class="records-stat-icon">02</div>
+            </div>
+            <h2>@Model.ActiveRecords</h2>
+            <p>Currently active</p>
+        </div>
+
+        <div class="records-stat-card archived">
+            <div class="records-stat-top">
+                <span>Archived Records</span>
+                <div class="records-stat-icon">03</div>
+            </div>
+            <h2>@Model.ArchivedRecords</h2>
+            <p>Stored in the archive</p>
+        </div>
+
+    </div>
+
+    <!-- Search and Filters -->
+    <section class="records-panel">
+
+        <div class="records-panel-heading">
+            <div>
+                <h3>Search & Filter Records</h3>
+                <p>Find records using keywords and available filters.</p>
+            </div>
+            <span class="records-panel-label">RECORD SEARCH</span>
+        </div>
+
+        <form method="get" class="records-filter-grid">
+
+            <div class="records-field search-field">
+                <label for="recordsSearch">Search Records</label>
+                <input id="recordsSearch"
+                       type="text"
+                       name="searchTerm"
+                       value="@Model.SearchTerm"
+                       placeholder="Record number, title or category..." />
+            </div>
+
+            <div class="records-field">
+                <label for="recordsCategory">Category</label>
+                <select id="recordsCategory" name="selectedCategory">
+                    <option value="">All Categories</option>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category"
+                                selected="@(Model.SelectedCategory == category)">
+                            @category
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="records-field">
+                <label for="recordsDepartment">Department</label>
+                <select id="recordsDepartment" name="selectedDepartment">
+                    <option value="">All Departments</option>
+                    @foreach (var department in Model.Departments)
+                    {
+                        <option value="@department"
+                                selected="@(Model.SelectedDepartment == department)">
+                            @department
+                        </option>
+                    }
+                </select>
+            </div>
+
+            <div class="records-field">
+                <label for="recordsStatus">Record Status</label>
+                <select id="recordsStatus" name="selectedStatus">
+                    <option value="">All Statuses</option>
+                    <option value="Draft"
+                            selected="@(Model.SelectedStatus == "Draft")">
+                        Draft
+                    </option>
+                    <option value="Active"
+                            selected="@(Model.SelectedStatus == "Active")">
+                        Active
+                    </option>
+                    <option value="Under Review"
+                            selected="@(Model.SelectedStatus == "Under Review")">
+                        Under Review
+                    </option>
+                    <option value="Approved"
+                            selected="@(Model.SelectedStatus == "Approved")">
+                        Approved
+                    </option>
+                    <option value="Rejected"
+                            selected="@(Model.SelectedStatus == "Rejected")">
+                        Rejected
+                    </option>
+                    <option value="Closed"
+                            selected="@(Model.SelectedStatus == "Closed")">
+                        Closed
+                    </option>
+                </select>
+            </div>
+
+            <div class="records-filter-actions">
+                <button type="submit" class="records-search-button">
+                    Search Records
+                </button>
+
+                <a asp-page="/Records/Index" class="records-clear-button">
+                    Clear Filters
+                </a>
+            </div>
+
+        </form>
+    </section>
+
+    <!-- Records Table -->
+    <section class="records-panel records-table-panel">
+
+        <div class="records-panel-heading">
+            <div>
+                <h3>Registered Records</h3>
+                <p>Review records available under your account permissions.</p>
+            </div>
+
+            <span class="records-count">
+                @Model.Records.Count record(s)
+            </span>
+        </div>
+
+        @if (Model.Records.Any())
+        {
+            <div class="records-table-wrapper">
+
+                <table class="records-table">
+
+                    <thead>
+                        <tr>
+                            <th>Record Number</th>
+                            <th>Title</th>
+                            <th>Category</th>
+                            <th>Department</th>
+                            <th>Status</th>
+                            <th>Date Created</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var record in Model.Records)
+                        {
+                            <tr>
+                                <td>
+                                    <span class="records-number">
+                                        @record.RecordNumber
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="records-title">
+                                        @record.Title
+                                    </span>
+                                </td>
+
+                                <td>@record.Category</td>
+
+                                <td>@record.Department</td>
+
+                                <td>
+                                    @switch (record.Status)
+                                    {
+                                        case "Active":
+                                            <span class="records-status active">Active</span>
+                                            break;
+
+                                        case "Approved":
+                                            <span class="records-status approved">Approved</span>
+                                            break;
+
+                                        case "Rejected":
+                                            <span class="records-status rejected">Rejected</span>
+                                            break;
+
+                                        case "Under Review":
+                                            <span class="records-status review">Under Review</span>
+                                            break;
+
+                                        case "Closed":
+                                            <span class="records-status closed">Closed</span>
+                                            break;
+
+                                        default:
+                                            <span class="records-status draft">
+                                                @record.Status
+                                            </span>
+                                            break;
+                                    }
+                                </td>
+
+                                <td>
+                                    <span class="records-date">
+                                        @record.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <a asp-page="/Records/Details"
+                                       asp-route-id="@record.Id"
+                                       class="records-view-button">
+                                        View Details
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+
+                </table>
+
+            </div>
+        }
+        else
+        {
+            <div class="records-empty-state">
+                <div class="records-empty-icon">—</div>
+                <h3>No Records Found</h3>
+                <p>
+                    No records match your current search or filter options.
+                    Try adjusting your search criteria.
+                </p>
+
+                <a asp-page="/Records/Index" class="records-clear-button">
+                    Clear All Filters
+                </a>
+            </div>
+        }
+
+    </section>
+
+</div>

@@ -1,0 +1,343 @@
+
+@page
+@model SecureRecordsSystem.Pages.Admin.ManageUserModel
+
+@{
+    ViewData["Title"] = "Manage User";
+}
+
+<div class="manage-user-page">
+
+    @if (Model.SelectedUser == null)
+    {
+        <div class="manage-user-empty">
+            <h3>User information unavailable</h3>
+            <p>The requested user account could not be loaded.</p>
+            <a asp-page="/Admin/Users" class="manage-user-button secondary">
+                Back to Users
+            </a>
+        </div>
+    }
+    else
+    {
+        <!-- Page Header -->
+        <div class="manage-user-header">
+            <div>
+                <span class="manage-user-eyebrow">USER ADMINISTRATION</span>
+                <h1>Manage User</h1>
+                <p>Manage account details, permissions and security settings.</p>
+            </div>
+
+            <a asp-page="/Admin/Users" class="manage-user-back">
+                <span>←</span> Back to Users
+            </a>
+        </div>
+
+        <!-- Notifications -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="manage-user-alert success" role="alert">
+                <span class="alert-icon">✓</span>
+                <span>@TempData["SuccessMessage"]</span>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="manage-user-alert error" role="alert">
+                <span class="alert-icon">!</span>
+                <span>@TempData["ErrorMessage"]</span>
+            </div>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Message))
+        {
+            <div class="manage-user-alert success" role="alert">
+                <span class="alert-icon">✓</span>
+                <span>@Model.Message</span>
+            </div>
+        }
+
+        <div asp-validation-summary="All"
+             class="manage-user-validation"></div>
+
+        <!-- User Profile -->
+        <section class="manage-user-profile">
+            <div class="manage-user-avatar">
+                @Model.SelectedUser.FullName.Substring(0, 1).ToUpper()
+            </div>
+
+            <div class="manage-user-profile-details">
+                <span class="manage-user-profile-label">USER ACCOUNT</span>
+                <h2>@Model.SelectedUser.FullName</h2>
+                <p>@Model.SelectedUser.Email</p>
+            </div>
+
+            <div class="manage-user-profile-status">
+                @if (Model.SelectedUser.IsActive)
+                {
+                    <span class="manage-user-status active">Active Account</span>
+                }
+                else
+                {
+                    <span class="manage-user-status inactive">Inactive Account</span>
+                }
+
+                <span class="manage-user-profile-role">
+                    @Model.SelectedUser.Roles
+                </span>
+            </div>
+        </section>
+
+        <!-- Personal Information -->
+        <section class="manage-user-card">
+            <div class="manage-user-card-heading">
+                <div class="manage-user-heading-icon">01</div>
+                <div>
+                    <h3>Personal Information</h3>
+                    <p>Update the user's personal and contact details.</p>
+                </div>
+            </div>
+
+            <form method="post"
+                  asp-route-id="@Model.SelectedUser.Id">
+
+                <div class="manage-user-form-grid">
+
+                    <div class="manage-user-field">
+                        <label asp-for="Input.FullName">Full Name</label>
+                        <input asp-for="Input.FullName"
+                               placeholder="Enter full name"
+                               autocomplete="name" />
+                        <span asp-validation-for="Input.FullName"></span>
+                    </div>
+
+                    <div class="manage-user-field">
+                        <label asp-for="Input.Email">Email Address</label>
+                        <input asp-for="Input.Email"
+                               type="email"
+                               placeholder="Enter email address"
+                               autocomplete="email" />
+                        <span asp-validation-for="Input.Email"></span>
+                    </div>
+
+                    <div class="manage-user-field">
+                        <label asp-for="Input.PhoneNumber">Phone Number</label>
+                        <input asp-for="Input.PhoneNumber"
+                               type="tel"
+                               placeholder="Enter phone number"
+                               autocomplete="tel" />
+                        <span asp-validation-for="Input.PhoneNumber"></span>
+                    </div>
+
+                </div>
+
+                <div class="manage-user-card-actions">
+                    <button type="submit" class="manage-user-button primary">
+                        Save Changes
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Role Management -->
+        <section class="manage-user-card">
+            <div class="manage-user-card-heading">
+                <div class="manage-user-heading-icon">02</div>
+                <div>
+                    <h3>Role Management</h3>
+                    <p>Control the user's system access and permissions.</p>
+                </div>
+            </div>
+
+            <form method="post"
+                  asp-page-handler="ChangeRole"
+                  asp-route-id="@Model.SelectedUser.Id">
+
+                <div class="manage-user-role-form">
+                    <div class="manage-user-field">
+                        <label asp-for="SelectedRole">Assign System Role</label>
+
+                        <select asp-for="SelectedRole">
+                            <option value="Administrator">Administrator</option>
+                            <option value="Manager">Manager</option>
+                            <option value="Records Officer">Records Officer</option>
+                            <option value="Employee">Employee</option>
+                            <option value="Auditor">Auditor</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="manage-user-button primary">
+                        Save Role
+                    </button>
+                </div>
+            </form>
+
+            <div class="manage-user-security-note">
+                <strong>Security notice</strong>
+                Changing a user's role changes the permissions and system
+                access associated with that account.
+            </div>
+        </section>
+
+        <!-- Password Management -->
+        <section class="manage-user-card">
+            <div class="manage-user-card-heading">
+                <div class="manage-user-heading-icon">03</div>
+                <div>
+                    <h3>Password Management</h3>
+                    <p>Help the user securely regain access to their account.</p>
+                </div>
+            </div>
+
+            <div class="manage-user-password-panel">
+                <div>
+                    <strong>Send Password Reset Email</strong>
+                    <p>
+                        The user will receive a secure, time-limited link
+                        to choose a new password.
+                    </p>
+                </div>
+
+                <form method="post"
+                      asp-page-handler="SendPasswordReset"
+                      asp-route-id="@Model.SelectedUser.Id"
+                      onsubmit="return confirm('Send a password reset email to this user?');">
+
+                    <button type="submit" class="manage-user-button outline-gold">
+                        Send Reset Email
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Account Information -->
+        <section class="manage-user-card">
+            <div class="manage-user-card-heading">
+                <div class="manage-user-heading-icon">04</div>
+                <div>
+                    <h3>Account Information & Security</h3>
+                    <p>Review the account's current security and registration status.</p>
+                </div>
+            </div>
+
+            <div class="manage-user-information-grid">
+
+                <div class="manage-user-info-item">
+                    <span>Assigned Role</span>
+                    <strong>@Model.SelectedUser.Roles</strong>
+                </div>
+
+                <div class="manage-user-info-item">
+                    <span>Account Status</span>
+                    @if (Model.SelectedUser.IsActive)
+                    {
+                        <strong class="manage-user-status-text active-text">Active</strong>
+                    }
+                    else
+                    {
+                        <strong class="manage-user-status-text inactive-text">Inactive</strong>
+                    }
+                </div>
+
+                <div class="manage-user-info-item">
+                    <span>Email Confirmation</span>
+                    @if (Model.SelectedUser.EmailConfirmed)
+                    {
+                        <strong class="manage-user-status-text active-text">Confirmed</strong>
+                    }
+                    else
+                    {
+                        <strong class="manage-user-status-text pending-text">Pending</strong>
+                    }
+                </div>
+
+                <div class="manage-user-info-item">
+                    <span>Password Change Required</span>
+                    @if (Model.SelectedUser.MustChangePassword)
+                    {
+                        <strong class="manage-user-status-text pending-text">Yes</strong>
+                    }
+                    else
+                    {
+                        <strong class="manage-user-status-text active-text">No</strong>
+                    }
+                </div>
+
+                <div class="manage-user-info-item">
+                    <span>Account Created</span>
+                    <strong>
+                        @Model.SelectedUser.CreatedAt.ToLocalTime()
+                            .ToString("dd MMMM yyyy")
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="manage-user-account-action">
+                <div>
+                    <strong>
+                        @(Model.SelectedUser.IsActive
+                            ? "Deactivate User Account"
+                            : "Activate User Account")
+                    </strong>
+                    <p>
+                        @(Model.SelectedUser.IsActive
+                            ? "Prevent this user from accessing the system."
+                            : "Restore this user's access to the system.")
+                    </p>
+                </div>
+
+                <form method="post"
+                      asp-page-handler="ToggleStatus"
+                      asp-route-id="@Model.SelectedUser.Id"
+                      onsubmit="return confirm('Are you sure you want to change this user account status?');">
+
+                    @if (Model.SelectedUser.IsActive)
+                    {
+                        <button type="submit" class="manage-user-button danger-outline">
+                            Deactivate Account
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="manage-user-button success-outline">
+                            Activate Account
+                        </button>
+                    }
+                </form>
+            </div>
+
+            <div class="manage-user-security-note">
+                <strong>Account protection</strong>
+                Account activation, role assignments and password management
+                are handled through separate security-controlled operations.
+            </div>
+        </section>
+
+        <!-- Danger Zone -->
+        <section class="manage-user-danger-zone">
+            <div>
+                <h3>Delete User Account</h3>
+                <p>
+                    Permanently delete this user account from the system.
+                    This action cannot be undone.
+                </p>
+            </div>
+
+            <form method="post"
+                  asp-page-handler="DeleteUser"
+                  asp-route-id="@Model.SelectedUser.Id"
+                  onsubmit="return confirm('WARNING: Are you sure you want to permanently delete this user account? This action cannot be undone.');">
+
+                <button type="submit" class="manage-user-button delete-button">
+                    Delete User Account
+                </button>
+            </form>
+        </section>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

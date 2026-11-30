@@ -1,0 +1,192 @@
+
+@page "{id:int}"
+@model SecureRecordsSystem.Pages.Records.EditModel
+
+@{
+    ViewData["Title"] = "Edit Record";
+}
+
+<div class="record-edit-page">
+
+    <div class="record-edit-header">
+        <div>
+            <div class="record-edit-eyebrow">RECORDS MANAGEMENT</div>
+            <h1>Edit Record</h1>
+            <p>Update the record information while preserving its original identity and history.</p>
+        </div>
+
+        <a asp-page="./Details"
+           asp-route-id="@Model.Record!.Id"
+           class="record-edit-back">
+            <span>←</span>
+            Back to Details
+        </a>
+    </div>
+
+    <div class="record-edit-reference-card">
+        <div class="record-edit-reference-icon">▤</div>
+
+        <div class="record-edit-reference-info">
+            <span>PROTECTED RECORD REFERENCE</span>
+            <strong>@Model.Record!.RecordNumber</strong>
+            <small>This unique reference cannot be changed.</small>
+        </div>
+
+        <div class="record-edit-lock">🔒 Protected</div>
+    </div>
+
+    <div class="record-edit-layout">
+
+        <section class="record-edit-form-card">
+
+            <div class="record-edit-card-heading">
+                <div class="record-edit-heading-icon">✎</div>
+                <div>
+                    <h2>Record Information</h2>
+                    <p>Make the necessary changes to the fields below.</p>
+                </div>
+            </div>
+
+            <form method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="record-edit-validation-summary"
+                     role="alert"></div>
+
+                <div class="record-edit-form-grid">
+
+                    <div class="record-edit-field record-edit-field-full">
+                        <label asp-for="Input.Title"></label>
+                        <input asp-for="Input.Title"
+                               class="record-edit-input"
+                               placeholder="Enter the record title"
+                               maxlength="200" />
+                        <span asp-validation-for="Input.Title"
+                              class="record-edit-validation"></span>
+                    </div>
+
+                    <div class="record-edit-field record-edit-field-full">
+                        <label asp-for="Input.Description"></label>
+                        <textarea asp-for="Input.Description"
+                                  class="record-edit-input record-edit-textarea"
+                                  rows="5"
+                                  placeholder="Enter a detailed description of this record..."
+                                  maxlength="2000"></textarea>
+                        <span asp-validation-for="Input.Description"
+                              class="record-edit-validation"></span>
+                        <small class="record-edit-hint">Maximum 2,000 characters.</small>
+                    </div>
+
+                    <div class="record-edit-field">
+                        <label asp-for="Input.Category"></label>
+                        <input asp-for="Input.Category"
+                               class="record-edit-input"
+                               placeholder="Enter category"
+                               maxlength="100" />
+                        <span asp-validation-for="Input.Category"
+                              class="record-edit-validation"></span>
+                    </div>
+
+                    <div class="record-edit-field">
+                        <label asp-for="Input.Department"></label>
+                        <input asp-for="Input.Department"
+                               class="record-edit-input"
+                               placeholder="Enter department"
+                               maxlength="100" />
+                        <span asp-validation-for="Input.Department"
+                              class="record-edit-validation"></span>
+                    </div>
+
+                    <div class="record-edit-field record-edit-field-full">
+                        <label asp-for="Input.Status"></label>
+                        <select asp-for="Input.Status"
+                                class="record-edit-input record-edit-select">
+                            <option value="Draft">Draft</option>
+                            <option value="Pending Review">Pending Review</option>
+                            <option value="Active">Active</option>
+                        </select>
+                        <span asp-validation-for="Input.Status"
+                              class="record-edit-validation"></span>
+                        <small class="record-edit-hint">Choose the appropriate status for this record.</small>
+                    </div>
+
+                </div>
+
+                <div class="record-edit-protection-note">
+                    <span class="record-edit-protection-icon">◆</span>
+                    <div>
+                        <strong>Protected Record Information</strong>
+                        <p>The original record number, creator and creation date cannot be modified. Your changes will be recorded in the system audit trail.</p>
+                    </div>
+                </div>
+
+                <div class="record-edit-form-actions">
+
+                    <a asp-page="./Details"
+                       asp-route-id="@Model.Record!.Id"
+                       class="record-edit-cancel">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="record-edit-save">
+                        <span>✓</span>
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <aside class="record-edit-sidebar">
+
+            <div class="record-edit-sidebar-heading">
+                <span>◈</span>
+                <h3>Editing Guidelines</h3>
+            </div>
+
+            <div class="record-edit-guideline">
+                <span class="record-edit-guideline-number">01</span>
+                <div>
+                    <strong>Accurate Information</strong>
+                    <p>Ensure the title, category and department accurately describe the record.</p>
+                </div>
+            </div>
+
+            <div class="record-edit-guideline">
+                <span class="record-edit-guideline-number">02</span>
+                <div>
+                    <strong>Appropriate Status</strong>
+                    <p>Select the correct status to reflect the current stage of the record.</p>
+                </div>
+            </div>
+
+            <div class="record-edit-guideline">
+                <span class="record-edit-guideline-number">03</span>
+                <div>
+                    <strong>Audit Protection</strong>
+                    <p>Changes are tracked automatically to support accountability and record history.</p>
+                </div>
+            </div>
+
+            <div class="record-edit-sidebar-footer">
+                <span>◆</span>
+                Secure records. Trusted information.
+            </div>
+
+        </aside>
+
+    </div>
+
+    <div class="record-edit-footer">
+        <span>SECURE RECORDS MANAGEMENT SYSTEM</span>
+        <span>RECORD EDITING</span>
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

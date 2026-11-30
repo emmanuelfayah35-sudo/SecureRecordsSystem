@@ -1,0 +1,221 @@
+
+@page
+@model SecureRecordsSystem.Pages.Admin.BackupRestoreModel
+
+@{
+    ViewData["Title"] = "Backup & Restore";
+}
+
+<div class="backup-page">
+
+    <div class="backup-header">
+        <div>
+            <div class="backup-eyebrow">SYSTEM PROTECTION</div>
+            <h1>Backup &amp; Restore</h1>
+            <p>Protect your records with secure database backups and verification.</p>
+        </div>
+
+        <a asp-page="/Index" class="backup-back-button">
+            <span aria-hidden="true">←</span>
+            Dashboard
+        </a>
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+    {
+        <div class="backup-message backup-success" role="alert">
+            <span class="backup-message-icon">✓</span>
+            <div>
+                <strong>Operation successful</strong>
+                <p>@Model.SuccessMessage</p>
+            </div>
+        </div>
+    }
+
+    @if (!string.IsNullOrWhiteSpace(Model.ErrorMessage))
+    {
+        <div class="backup-message backup-error" role="alert">
+            <span class="backup-message-icon">!</span>
+            <div>
+                <strong>Operation unsuccessful</strong>
+                <p>@Model.ErrorMessage</p>
+            </div>
+        </div>
+    }
+
+    <div class="backup-overview-grid">
+
+        <section class="backup-create-card">
+            <div class="backup-card-top">
+                <div class="backup-icon backup-icon-gold">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <ellipse cx="12" cy="5" rx="8" ry="3"/>
+                        <path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>
+                        <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+                        <path d="M12 8v8m-3-3 3 3 3-3"/>
+                    </svg>
+                </div>
+
+                <span class="backup-status-label">BACKUP MANAGEMENT</span>
+            </div>
+
+            <h2>Create Database Backup</h2>
+
+            <p>
+                Create a new copy of your SecureRecords database.
+                The system will automatically verify the backup after creation.
+            </p>
+
+            <form method="post" asp-page-handler="CreateBackup">
+                <button type="submit" class="backup-create-button">
+                    <span aria-hidden="true">＋</span>
+                    Create Backup Now
+                </button>
+            </form>
+
+            <div class="backup-create-note">
+                <span aria-hidden="true">✓</span>
+                Automatic verification included
+            </div>
+        </section>
+
+        <section class="backup-location-card">
+            <div class="backup-card-top">
+                <div class="backup-icon backup-icon-blue">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"
+                         aria-hidden="true">
+                        <path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        <path d="M3 10h18"/>
+                    </svg>
+                </div>
+                <span class="backup-status-label">STORAGE INFORMATION</span>
+            </div>
+
+            <h2>Backup Location</h2>
+
+            <div class="backup-info-item">
+                <span>DATABASE</span>
+                <strong>SecureRecordsDB</strong>
+            </div>
+
+            <div class="backup-info-item">
+                <span>BACKUP DIRECTORY</span>
+                <strong class="backup-directory">@Model.BackupDirectory</strong>
+            </div>
+
+            <div class="backup-storage-note">
+                <span aria-hidden="true">i</span>
+                Backup files are stored in the configured server directory.
+            </div>
+        </section>
+
+    </div>
+
+    <section class="backup-register-card">
+
+        <div class="backup-register-header">
+            <div>
+                <div class="backup-eyebrow">BACKUP HISTORY</div>
+                <h2>Available Database Backups</h2>
+                <p>Review your saved backups and verify their integrity.</p>
+            </div>
+
+            <div class="backup-count">
+                <strong>@Model.Backups.Count</strong>
+                <span>Backup(s)</span>
+            </div>
+        </div>
+
+        <div class="backup-table-wrap">
+            <table class="backup-table">
+                <thead>
+                    <tr>
+                        <th>BACKUP FILE</th>
+                        <th>FILE SIZE</th>
+                        <th>DATE CREATED</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (!Model.Backups.Any())
+                    {
+                        <tr>
+                            <td colspan="4">
+                                <div class="backup-empty-state">
+                                    <div class="backup-empty-icon">▤</div>
+                                    <strong>No database backups found</strong>
+                                    <p>Create your first backup to protect your database.</p>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    else
+                    {
+                        @foreach (var backup in Model.Backups)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="backup-file-cell">
+                                        <span class="backup-file-icon">▤</span>
+                                        <strong>@backup.Name</strong>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <span class="backup-size">
+                                        @((backup.Size / 1024d / 1024d).ToString("N2")) MB
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="backup-date">
+                                        @backup.Created.ToString("dd MMM yyyy HH:mm")
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <form method="post"
+                                          asp-page-handler="VerifyBackup"
+                                          onsubmit="return confirm('Verify this database backup?');">
+
+                                        <input type="hidden"
+                                               name="backupPath"
+                                               value="@backup.FullPath" />
+
+                                        <button type="submit" class="backup-verify-button">
+                                            <span aria-hidden="true">✓</span>
+                                            Verify
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="backup-register-footer">
+            <span>SecureRecordsDB</span>
+            <span>Backup integrity management</span>
+        </div>
+
+    </section>
+
+    <div class="backup-security-notice">
+        <div class="backup-security-icon">!</div>
+        <div>
+            <strong>Important Security Notice</strong>
+            <p>
+                Database backups contain sensitive system information.
+                Keep the backup directory protected and ensure backup files
+                are stored securely. Access to this page is restricted to Administrators.
+            </p>
+        </div>
+    </div>
+
+</div>
